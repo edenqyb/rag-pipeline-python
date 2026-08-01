@@ -16,3 +16,5 @@ logs/
 # Data
 data/
 vector_store/
+
+.DS_Store
