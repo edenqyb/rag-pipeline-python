@@ -3,7 +3,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from dotenv import load_dotenv
-import os, re
+import os
 
 load_dotenv()
 
@@ -43,14 +43,14 @@ def split_documents(documents, chunk_size=800, chunk_overlap=100):
 def vector_store(chunks, persist_directory='vector_store/chroma_db'):
     model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
-    vectorstore = Chroma.from_documents(
+    Chroma.from_documents(
         documents=chunks,
         embedding=model,
         persist_directory=persist_directory,
         collection_metadata={"hnsw:space": "cosine"}
     )
 
-    return vectorstore
+    return True
 
 if __name__ == "__main__":
     ingest_pipeline()

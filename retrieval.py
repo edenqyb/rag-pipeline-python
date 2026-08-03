@@ -10,9 +10,6 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 persist_directory = 'vector_store/chroma_db'
 
-# query = input("Enter your query: ")
-query = "Is it normal to find parts of AI challenging?"
-
 model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 vectorstore = Chroma(
     persist_directory=persist_directory,
